@@ -98,7 +98,7 @@ export function buildSchedule(sheet: Sheet): Burst[] {
   const fin = END - 9;
   for (let k = 0; k < 26; k++) add(fin + k * 0.22, pick(['sphere', 'ring', 'palm', 'willow', 'star'] as Shape[]), { R: r(13, 18) });
   // Schlussgruß: formt sich und bleibt als Standbild bis zum Ende des Liedes stehen
-  add(END - 6.5, 'text', { text: 'Frohe Weihnachten', x: 0, y: 25, z: BACK_Z + 4, R: 34, c1: C.gold, c2: C.white, crackle: false, big: true, hold: true, grav: 0, life: SONG_DURATION - (END - 6.5) + 0.3 });
+  add(END - 6.5, 'text', { text: 'Frohe Weihnachten\nwünscht das DBH\nder Johanniter', x: 0, y: 30, z: BACK_Z + 4, R: 34, c1: C.gold, c2: C.white, crackle: false, big: true, hold: true, grav: 0, life: SONG_DURATION - (END - 6.5) + 0.3 });
   for (let i = 0; i < 5; i++) add(END - 5.6 + 0.4, 'willow', { x: -40 + i * 20, y: 38, R: 15 });
 
   out.sort((a, b) => a.t - b.t);

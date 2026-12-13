@@ -98,22 +98,29 @@ export function bell(): V3[] {
   return pts;
 }
 
-/** Text als Punktwolke (Breite ~2, zentriert). */
+/** Text als Punktwolke (Breite ~2, zentriert). Mehrere Zeilen mit \n: erste Zeile bleibt bei y=0, weitere darunter. */
 export function textPoints(text: string, step = 4): V3[] {
+  const lines = text.split('\n');
   const c = document.createElement('canvas');
-  c.width = 1400; c.height = 260;
   const g = c.getContext('2d')!;
-  g.fillStyle = '#fff';
-  g.font = '900 190px "Arial Black", "Helvetica Neue", Arial, sans-serif';
-  g.textAlign = 'center'; g.textBaseline = 'middle';
+  const W = 1400;
   let size = 190;
-  while (g.measureText(text).width > c.width - 40 && size > 40) { size -= 8; g.font = `900 ${size}px "Arial Black", Arial, sans-serif`; }
-  g.fillText(text, c.width / 2, c.height / 2);
+  const font = () => `900 ${size}px "Arial Black", "Helvetica Neue", Arial, sans-serif`;
+  g.font = font();
+  const widest = () => Math.max(...lines.map(l => g.measureText(l).width));
+  while (widest() > W - 40 && size > 40) { size -= 8; g.font = font(); }
+  const w = widest();
+  const lh = size * 1.05;
+  c.width = W; c.height = Math.ceil(260 + (lines.length - 1) * lh);
+  g.fillStyle = '#fff';
+  g.font = font();
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  const cy0 = 130; // Mitte der ersten Zeile
+  lines.forEach((l, i) => g.fillText(l, W / 2, cy0 + i * lh));
   const d = g.getImageData(0, 0, c.width, c.height).data;
   const out: V3[] = [];
-  const w = g.measureText(text).width;
   for (let y = 0; y < c.height; y += step) for (let x = 0; x < c.width; x += step) {
-    if (d[(y * c.width + x) * 4 + 3] > 128) out.push([((x - c.width / 2) / w) * 2, (-(y - c.height / 2) / w) * 2, 0]);
+    if (d[(y * c.width + x) * 4 + 3] > 128) out.push([((x - W / 2) / w) * 2, (-(y - cy0) / w) * 2, 0]);
   }
   return out;
 }
