@@ -110,7 +110,7 @@ export function textPoints(text: string, step = 4): V3[] {
   const widest = () => Math.max(...lines.map(l => g.measureText(l).width));
   while (widest() > W - 40 && size > 40) { size -= 8; g.font = font(); }
   const w = widest();
-  const lh = size * 1.2;
+  const lh = size * 1.05;
   c.width = W; c.height = Math.ceil(260 + (lines.length - 1) * lh);
   g.fillStyle = '#fff';
   g.font = font();
